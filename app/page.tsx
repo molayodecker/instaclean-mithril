@@ -6,6 +6,7 @@ import {
   APP_LINK,
   checks,
   EMAIL,
+  MANAGE_LINK,
   faqs,
   images,
   staff,
@@ -29,12 +30,12 @@ export default function HomePage() {
           </p>
           <div className="hero-in mt-9 flex flex-wrap items-center justify-center gap-3 [--hero-at:0.3s]">
             <YellowButton href="/book-a-service">Find Home Help</YellowButton>
-            <Link
-              href="/manage"
+            <a
+              href={MANAGE_LINK}
               className="inline-flex h-12 items-center justify-center rounded-full border border-white/40 px-7 text-base font-semibold text-white no-underline hover:border-white hover:bg-white/10"
             >
               Explore Instaclean Manage
-            </Link>
+            </a>
           </div>
         </Container>
         <div className="relative h-[52vh] min-h-[320px] w-full overflow-hidden md:h-[68vh] md:max-h-[760px]">
@@ -56,7 +57,7 @@ export default function HomePage() {
               Three connected products, one home platform
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Booking home help is live today. Managing and paying your workers, and Pay2own for the workers themselves, are on the way.
+              Booking home help and managing your workers are available now. Pay2own for the workers themselves is on the way.
             </p>
           </div>
           <div className="mt-14 grid gap-8 lg:grid-cols-3">
@@ -71,8 +72,10 @@ export default function HomePage() {
                 alt: "Instaclean professional cleaning a bright home kitchen in Accra",
               },
               {
-                href: "/manage",
-                badge: "Coming soon",
+                href: MANAGE_LINK,
+                external: true,
+                badge: "Available now",
+                tone: "navy" as const,
                 title: "Instaclean Manage",
                 body: "Smarter management for households and businesses.",
                 detail: "Onboard workers, manage schedules, organize payments, and maintain employment and earning records.",
@@ -82,23 +85,39 @@ export default function HomePage() {
               {
                 href: "/pay2own",
                 badge: "Coming soon",
+                tone: "pay" as const,
                 title: "Pay2own",
                 body: "Financial opportunities built around work.",
                 detail: "Our financial technology initiative aims to make smartphones and other financial opportunities more accessible to service workers through installment plans and responsible financial partnerships.",
                 image: "/images/worker-between-jobs.webp",
                 alt: "Instaclean professional smiling at his phone between jobs",
               },
-            ].map((product) => (
-              <Link key={product.title} href={product.href} className="group overflow-hidden rounded-2xl bg-white">
-                <img src={product.image} alt={product.alt} className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                <div className="p-6">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted">{product.badge}</p>
-                  <h3 className="mt-2 text-2xl font-bold">{product.title}</h3>
-                  <p className="mt-3 font-semibold text-ink">{product.body}</p>
-                  <p className="mt-2 leading-relaxed text-muted">{product.detail}</p>
-                </div>
-              </Link>
-            ))}
+            ].map((product) => {
+              const live = product.badge === "Available now";
+              const tone = "tone" in product ? product.tone : "paper";
+              const className = `group overflow-hidden rounded-2xl ${tone === "navy" ? "bg-navy text-white" : tone === "pay" ? "bg-pay text-pay-navy" : "bg-white"}`;
+              const body = (
+                <>
+                  <img src={product.image} alt={product.alt} className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <div className="p-6">
+                    <p className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${live ? "bg-yellow text-ink" : tone === "pay" ? "bg-pay-navy text-white" : "bg-line text-muted"}`}>{product.badge}</p>
+                    {tone === "pay" ? (
+                      <span className="mt-4 flex w-fit rounded-xl bg-white px-3 py-2">
+                        <img src="/brand/pay2own-logo-light.png" alt="" className="h-8 w-auto" />
+                      </span>
+                    ) : null}
+                    <h3 className={`${tone === "pay" ? "sr-only" : "mt-3 text-2xl font-bold"}`}>{product.title}</h3>
+                    <p className={`mt-3 font-semibold ${tone === "navy" ? "text-white" : tone === "pay" ? "text-pay-navy" : "text-ink"}`}>{product.body}</p>
+                    <p className={`mt-2 leading-relaxed ${tone === "navy" ? "text-mist" : tone === "pay" ? "text-pay-navy/80" : "text-muted"}`}>{product.detail}</p>
+                  </div>
+                </>
+              );
+              return "external" in product && product.external ? (
+                <a key={product.title} href={product.href} className={className}>{body}</a>
+              ) : (
+                <Link key={product.title} href={product.href} className={className}>{body}</Link>
+              );
+            })}
           </div>
         </Container>
       </section>

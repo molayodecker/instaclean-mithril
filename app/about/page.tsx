@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MANAGE_LINK } from "@/lib/content";
 import { Container, PageHero, YellowButton } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export default function AboutPage() {
           <p className="mt-6 text-lg leading-relaxed text-muted">The more professionals we met, the clearer a second problem became. Many cleaners, nannies, caregivers and drivers have years of steady work behind them and almost nothing to show for it.</p>
           <p className="mt-4 text-lg leading-relaxed text-muted">Pay arrives in cash. Agreements are verbal. References live in an old employer&apos;s phone. Without formal employment records or a payment history, it is hard to prove what you earn, and harder still to buy a phone on installments, open savings or get credit.</p>
           <p className="mt-4 text-lg leading-relaxed text-muted">A good household and a good worker need each other. We want to build for both.</p>
-          <p className="mt-4 text-lg leading-relaxed text-muted">So Instaclean is growing from a home services marketplace into technology for the whole relationship: finding help, then <Link href="/manage" className="font-semibold underline decoration-yellow decoration-2 underline-offset-4">managing and paying workers</Link> with clear records, and through <Link href="/pay2own" className="font-semibold underline decoration-yellow decoration-2 underline-offset-4">Pay2own</Link>, helping workers turn that record into fairer access to smartphones and, over time, other financial opportunities.</p>
+          <p className="mt-4 text-lg leading-relaxed text-muted">So Instaclean is growing from a home services marketplace into technology for the whole relationship: finding help, then <a href={MANAGE_LINK} className="font-semibold underline decoration-yellow decoration-2 underline-offset-4">managing and paying workers</a> with clear records, and through <Link href="/pay2own" className="font-semibold underline decoration-yellow decoration-2 underline-offset-4">Pay2own</Link>, helping workers turn that record into fairer access to smartphones and, over time, other financial opportunities.</p>
         </div>
         <img src="/images/about-worker-notebook.webp" alt="Housekeeper reading a worn paper notebook on a veranda at the end of her work day" className="aspect-[4/5] w-full rounded-2xl object-cover" />
       </Container>
@@ -46,16 +47,32 @@ export default function AboutPage() {
           <p className="mt-5 max-w-2xl text-lg text-mist">Our mission is to make it easier to manage homes, empower workers, and unlock financial opportunities across Africa, starting in Ghana.</p>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
-              ["/services", "Instaclean Services", "Live now", "Helping households book trusted, vetted professionals."],
-              ["/manage", "Instaclean Manage", "Coming soon", "Helping households and businesses onboard, schedule and pay their workers, with records both sides can keep."],
-              ["/pay2own", "Pay2own", "Coming soon", "Helping service workers reach smartphones and, over time, other financial opportunities built on their work."],
-            ].map(([href, title, badge, body]) => (
-              <Link key={href} href={href} className="rounded-2xl border border-white/10 p-6 no-underline hover:bg-white/5">
-                <p className="text-sm font-semibold text-yellow">{badge}</p>
-                <h3 className="mt-2 text-2xl font-bold text-white">{title}</h3>
-                <p className="mt-3 text-mist">{body}</p>
-              </Link>
-            ))}
+              { href: "/services", title: "Instaclean Services", badge: "Available now", body: "Helping households book trusted, vetted professionals.", external: false },
+              { href: MANAGE_LINK, title: "Instaclean Manage", badge: "Available now", body: "Helping households and businesses onboard, schedule and pay their workers, with records both sides can keep.", external: true },
+              { href: "/pay2own", title: "Pay2own", badge: "Coming soon", body: "Helping service workers reach smartphones and, over time, other financial opportunities built on their work.", external: false, tone: "pay" as const },
+            ].map((product) => {
+              const pay = "tone" in product && product.tone === "pay";
+              const className = pay
+                ? "rounded-2xl bg-pay p-6 text-pay-navy no-underline"
+                : "rounded-2xl border border-white/10 p-6 no-underline hover:bg-white/5";
+              const inner = (
+                <>
+                  <p className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${product.badge === "Available now" ? "bg-yellow text-ink" : pay ? "bg-pay-navy text-white" : "text-mist"}`}>{product.badge}</p>
+                  {pay ? (
+                    <span className="mt-4 flex w-fit rounded-xl bg-white px-3 py-2">
+                      <img src="/brand/pay2own-logo-light.png" alt="" className="h-8 w-auto" />
+                    </span>
+                  ) : null}
+                  <h3 className={`${pay ? "sr-only" : "mt-2 text-2xl font-bold text-white"}`}>{product.title}</h3>
+                  <p className={`mt-3 ${pay ? "text-pay-navy/80" : "text-mist"}`}>{product.body}</p>
+                </>
+              );
+              return product.external ? (
+                <a key={product.title} href={product.href} className={className}>{inner}</a>
+              ) : (
+                <Link key={product.title} href={product.href} className={className}>{inner}</Link>
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -85,7 +102,7 @@ export default function AboutPage() {
       <section className="bg-yellow">
         <Container className="py-16">
           <h2 className="max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">Ready for an easier way to look after your home?</h2>
-          <p className="mt-4 max-w-2xl text-lg">Right now we help families book trusted professionals. Next come Instaclean Manage for the people who employ them and Pay2own for the workers themselves.</p>
+          <p className="mt-4 max-w-2xl text-lg">Book trusted professionals, or manage the people who already work for you. Pay2own for the workers themselves is still on the way.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/book-a-service" className="inline-flex h-12 items-center rounded-full bg-navy px-7 font-semibold text-white no-underline">Book now</Link>
             <Link href="/vision" className="inline-flex h-12 items-center rounded-full border border-ink/30 px-7 font-semibold no-underline">Our vision</Link>

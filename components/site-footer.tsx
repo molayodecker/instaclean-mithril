@@ -3,6 +3,7 @@ import {
   APP_LINK,
   CLEANER_HELP,
   EMAIL,
+  MANAGE_LINK,
   LOGO,
   SUPPORT_DISPLAY,
   SUPPORT_TEL,
@@ -35,7 +36,7 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3">
               <li><Link className="text-mist hover:text-white" href="/services">Services</Link></li>
               <li><Link className="text-mist hover:text-white" href="/book-a-service">Book now</Link></li>
-              <li><Link className="text-mist hover:text-white" href="/manage">Instaclean Manage</Link></li>
+              <li><a className="text-mist hover:text-white" href={MANAGE_LINK}>Instaclean Manage</a></li>
               <li><Link className="text-mist hover:text-white" href="/testimonials">Testimonials</Link></li>
               <li><Link className="text-mist hover:text-white" href="/faq">FAQ</Link></li>
             </ul>

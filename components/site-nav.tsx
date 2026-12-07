@@ -2,22 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LOGO } from "@/lib/content";
+import { LOGO, MANAGE_LINK } from "@/lib/content";
 
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/manage", label: "Instaclean Manage" },
-  { href: "/pay2own", label: "Pay2own" },
-  { href: "/about", label: "About" },
-  { href: "/vision", label: "Our Vision" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home", external: false },
+  { href: "/services", label: "Services", external: false },
+  { href: MANAGE_LINK, label: "Instaclean Manage", external: true },
+  { href: "/pay2own", label: "Pay2own", external: false },
+  { href: "/about", label: "About", external: false },
+  { href: "/vision", label: "Our Vision", external: false },
+  { href: "/contact", label: "Contact", external: false },
 ];
 
 const menuLinks = [
   ...links,
-  { href: "/join-as-cleaner", label: "Join as Worker" },
-  { href: "/book-a-service", label: "Book a Service" },
+  { href: "/join-as-cleaner", label: "Join as Worker", external: false },
+  { href: "/book-a-service", label: "Book a Service", external: false },
 ];
 
 export function SiteNav() {
@@ -56,9 +56,15 @@ export function SiteNav() {
           <ul className="site-header__list">
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="site-header__link">
-                  {link.label}
-                </Link>
+                {link.external ? (
+                  <a href={link.href} className="site-header__link">
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link href={link.href} className="site-header__link">
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -100,9 +106,15 @@ export function SiteNav() {
           <ul className="site-header__drawer-list">
             {menuLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="site-header__drawer-link" onClick={() => setOpen(false)}>
-                  {link.label}
-                </Link>
+                {link.external ? (
+                  <a href={link.href} className="site-header__drawer-link" onClick={() => setOpen(false)}>
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link href={link.href} className="site-header__drawer-link" onClick={() => setOpen(false)}>
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
