@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 export default function Pay2ownPage() {
   return (
     <main id="main-content" className="bg-paper text-ink">
-      <section className="bg-navy pt-32 text-white md:pt-40">
+      <section className="bg-pay-navy pt-32 text-white md:pt-40">
         <Container className="pb-12">
+          <img src="/brand/pay2own-logo-dark.png" alt="Pay2own" className="mb-8 h-10 w-auto md:h-12" />
           <h1 className="max-w-[16ch] text-balance text-[2.75rem] font-bold leading-[1.05] tracking-[-0.025em] md:text-7xl md:leading-none">
             Your Work Should Open More Doors.
           </h1>
@@ -21,7 +22,7 @@ export default function Pay2ownPage() {
             <YellowButton href="#waitlist">Join the Pay2own Waitlist</YellowButton>
             <a href="#journey" className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 font-semibold no-underline hover:bg-white/10">See how it works</a>
           </div>
-          <p className="mt-6 text-sm text-mist">Pay2own is an Instaclean initiative in development. It is not a bank or lender.</p>
+          <p className="mt-6 text-sm font-semibold text-pay">Coming soon. Pay2own is an Instaclean initiative in development. It is not a bank or lender.</p>
         </Container>
         <img src="/images/demfi-hero.webp" alt="Two Instaclean professionals in navy polos smiling at a smartphone outside a compound gate in Accra" className="h-[48vh] min-h-[280px] w-full object-cover" />
       </section>
@@ -95,7 +96,7 @@ export default function Pay2ownPage() {
         </div>
       </Container>
 
-      <section id="waitlist" className="scroll-mt-24 bg-yellow">
+      <section id="waitlist" className="scroll-mt-24 bg-pay text-pay-navy">
         <Container className="grid gap-10 py-20 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="text-4xl font-bold tracking-tight md:text-6xl">Join the Pay2own Waitlist</h2>

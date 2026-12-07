@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WaitlistForm } from "@/components/waitlist-form";
+import { MANAGE_LINK } from "@/lib/content";
 import { Container, YellowButton } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Instaclean Manage: Household Staff Management in Ghana",
-  description: "Planned household staff and workforce management software for Ghana. Waitlist open; not yet launched.",
+  description: "Manage household staff and workforce records in Ghana. Onboard, schedule, and pay the people who work for you.",
 };
 
 const capabilities = [
@@ -42,10 +42,10 @@ export default function ManagePage() {
             Everything you need to organize, manage, and support the people who make your home or business run smoothly.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <YellowButton href="#waitlist">Join the waitlist</YellowButton>
+            <YellowButton href={MANAGE_LINK}>Open Instaclean Manage</YellowButton>
             <Link href="/book-a-service" className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 font-semibold text-white no-underline hover:bg-white/10">Find home help today</Link>
           </div>
-          <p className="mt-6 text-sm text-mist">Instaclean Manage is in development. Waitlist members get first access.</p>
+          <p className="mt-6 text-sm text-yellow">Available now</p>
         </Container>
         <img src="/images/manage-hero.webp" alt="Homeowner at her dining table in Accra talking through the week with her housekeeper and driver" className="h-[48vh] min-h-[280px] w-full object-cover object-[50%_30%]" />
       </section>
@@ -115,12 +115,12 @@ export default function ManagePage() {
             ))}
           </dl>
         </div>
-        <p className="mt-4 text-sm text-muted">Preview of a planned product with sample roles. Screens will change as we build.</p>
+        <p className="mt-4 text-sm text-muted">A sample household record. Your own staff, schedules and payments live in Instaclean Manage.</p>
       </Container>
 
       <section className="bg-white">
         <Container className="py-20">
-          <h2 className="max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">What you&apos;ll be able to do</h2>
+          <h2 className="max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">What you can do</h2>
           <p className="mt-4 max-w-2xl text-lg text-muted">From the day someone starts to the day they move on, every part of employing them has a place.</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {capabilities.map(([title, body]) => (
@@ -160,12 +160,12 @@ export default function ManagePage() {
           <img src="/images/worker-training.webp" alt="Senior Instaclean professional showing two new team members how to fold towels in an Accra kitchen" className="aspect-[4/3] w-full rounded-2xl object-cover" />
           <div>
             <h2 className="text-4xl font-bold tracking-tight md:text-5xl">Fair to the employer and the worker</h2>
-            <p className="mt-4 text-mist">These are the rules we&apos;re building Instaclean Manage around.</p>
+            <p className="mt-4 text-mist">These are the rules Instaclean Manage is built around.</p>
             <dl className="mt-8 grid gap-5">
               {[
                 ["Identity and reference checks", "Professionals who join through Instaclean verify their Ghana Card and name a past client before they are approved."],
-                ["Transparent management", "Workers will see the schedule, pay and notes their employer keeps about them. No hidden file."],
-                ["Careful handling of data", "Personal and employment details will be visible only to the employer and the worker they belong to."],
+                ["Transparent management", "Workers see the schedule, pay and notes their employer keeps about them. No hidden file."],
+                ["Careful handling of data", "Personal and employment details are visible only to the employer and the worker they belong to."],
                 ["Clear payment records", "Every payment you log gets a date and a payslip that both sides can look back on."],
                 ["Worker privacy and consent", "A worker's history goes to a new employer or partner only when the worker says yes."],
               ].map(([title, body]) => (
@@ -180,32 +180,12 @@ export default function ManagePage() {
         </Container>
       </section>
 
-      <section id="waitlist" className="scroll-mt-24 bg-yellow">
-        <Container className="grid gap-10 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="text-4xl font-bold tracking-tight md:text-6xl">Join the Instaclean Manage waitlist</h2>
-            <dl className="mt-8 grid gap-6">
-              <div>
-                <dt className="font-bold">Need help at home now?</dt>
-                <dd className="mt-1">Booking vetted cleaners and household staff is live today, separate from Manage.</dd>
-              </div>
-              <div>
-                <dt className="font-bold">Nothing to pay</dt>
-                <dd className="mt-1">Joining the waitlist doesn&apos;t commit you to anything.</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="lg:col-span-7">
-            <WaitlistForm
-              idPrefix="manage"
-              roleLabel="I employ workers for"
-              roles={["My household", "A business or property", "Both"]}
-              countLabel="How many workers"
-              counts={["Not sure yet", "1", "2 to 5", "6 to 20", "More than 20"]}
-              consent="Instaclean may contact me by phone, WhatsApp or email about Instaclean Manage."
-              submitLabel="Join the waitlist"
-              successMessage="You're on the Instaclean Manage waitlist. We'll be in touch."
-            />
+      <section className="bg-yellow">
+        <Container className="py-20">
+          <h2 className="max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">Manage your household in one place</h2>
+          <p className="mt-4 max-w-2xl text-lg">Instaclean Manage is available now. Open it to onboard the people who work for you, set their schedule, and keep payment records both sides can see.</p>
+          <div className="mt-8">
+            <a href={MANAGE_LINK} className="inline-flex h-12 items-center rounded-full bg-navy px-7 font-semibold text-white no-underline">Open Instaclean Manage</a>
           </div>
         </Container>
       </section>

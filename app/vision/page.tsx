@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHero, YellowButton } from "@/components/ui";
+import { MANAGE_LINK } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our Vision: The Operating System for Homes",
@@ -19,12 +20,13 @@ const pillars = [
     alt: "Instaclean professional mopping a bright living room floor",
   },
   {
-    badge: "Coming soon",
+    badge: "Available now",
     title: "Smarter Workforce Management",
     body: "Tools for managing workers, schedules, salaries, and records.",
     detail: "Instaclean Manage gives households and businesses one place to onboard, schedule and pay the people they employ.",
-    href: "/manage",
-    cta: "Explore Instaclean Manage",
+    href: MANAGE_LINK,
+    external: true,
+    cta: "Open Instaclean Manage",
     image: "/images/manage-team-briefing.webp",
     alt: "Property supervisor briefing a cleaning team in an apartment lobby",
   },
@@ -39,7 +41,8 @@ const pillars = [
     alt: "Senior professional showing two new team members how to fold towels",
   },
   {
-    badge: "In development",
+    badge: "Coming soon",
+    tone: "pay" as const,
     title: "Financial Inclusion",
     body: "Pay2own-enabled device ownership and future access to financial services through responsible partnerships.",
     detail: "Starting with smartphones on clear installment plans, offered with partners, never as a bank or lender.",
@@ -83,20 +86,34 @@ export default function VisionPage() {
       <section className="bg-white">
         <Container className="py-20">
           <h2 className="max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">Four pillars, one home platform</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted">Home services are live today. The other three are the direction we are building in, not features you can use yet.</p>
+          <p className="mt-4 max-w-2xl text-lg text-muted">Home services and Instaclean Manage are available now. Training and Pay2own are still in development.</p>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {pillars.map((pillar) => (
-              <article key={pillar.title} className="overflow-hidden rounded-2xl bg-paper">
-                <img src={pillar.image} alt={pillar.alt} className="aspect-[16/9] w-full object-cover" />
-                <div className="p-6">
-                  <p className="text-sm font-semibold text-muted">{pillar.badge}</p>
-                  <h3 className="mt-2 text-2xl font-bold">{pillar.title}</h3>
-                  <p className="mt-3 font-semibold">{pillar.body}</p>
-                  <p className="mt-2 leading-relaxed text-muted">{pillar.detail}</p>
-                  <Link href={pillar.href} className="mt-4 inline-block font-semibold underline decoration-yellow decoration-2 underline-offset-4">{pillar.cta}</Link>
-                </div>
-              </article>
-            ))}
+            {pillars.map((pillar) => {
+              const live = pillar.badge === "Available now";
+              const pay = "tone" in pillar && pillar.tone === "pay";
+              const ctaClass = `mt-4 inline-block font-semibold underline decoration-2 underline-offset-4 ${pay ? "text-pay-navy decoration-pay-navy" : "decoration-yellow"}`;
+              return (
+                <article key={pillar.title} className={`overflow-hidden rounded-2xl ${pay ? "bg-pay text-pay-navy" : live ? "bg-white" : "bg-paper"}`}>
+                  <img src={pillar.image} alt={pillar.alt} className={`aspect-[16/9] w-full object-cover ${live || pay ? "" : "saturate-50"}`} />
+                  <div className="p-6">
+                    <p className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${live ? "bg-yellow text-ink" : pay ? "bg-pay-navy text-white" : "bg-line text-muted"}`}>{pillar.badge}</p>
+                    {pay ? (
+                      <span className="mt-4 flex w-fit rounded-xl bg-white px-3 py-2">
+                        <img src="/brand/pay2own-logo-light.png" alt="" className="h-8 w-auto" />
+                      </span>
+                    ) : null}
+                    <h3 className="mt-3 text-2xl font-bold">{pillar.title}</h3>
+                    <p className="mt-3 font-semibold">{pillar.body}</p>
+                    <p className={`mt-2 leading-relaxed ${pay ? "text-pay-navy/80" : "text-muted"}`}>{pillar.detail}</p>
+                    {"external" in pillar && pillar.external ? (
+                      <a href={pillar.href} className={ctaClass}>{pillar.cta}</a>
+                    ) : (
+                      <Link href={pillar.href} className={ctaClass}>{pillar.cta}</Link>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </section>
