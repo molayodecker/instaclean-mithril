@@ -89,6 +89,11 @@ export function SiteFooter() {
                 Terms of Service
               </a>
             </li>
+            <li>
+              <Link className="text-mist hover:text-white" href="/delete-account">
+                Delete account
+              </Link>
+            </li>
           </ul>
           <ul className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Instaclean on social media">
             <li><a className="text-mist hover:text-white" href="https://facebook.com">Facebook</a></li>
