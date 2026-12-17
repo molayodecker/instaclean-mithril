@@ -35,6 +35,7 @@ export function SiteFooter() {
             <p className="text-sm font-bold">For customers</p>
             <ul className="mt-5 space-y-3">
               <li><Link className="text-mist hover:text-white" href="/services">Services</Link></li>
+              <li><Link className="text-mist hover:text-white" href="/cleaning-task-rates">Cleaning task rates</Link></li>
               <li><Link className="text-mist hover:text-white" href="/book-a-service">Book now</Link></li>
               <li><a className="text-mist hover:text-white" href={MANAGE_LINK}>Instaclean Manage</a></li>
               <li><Link className="text-mist hover:text-white" href="/testimonials">Testimonials</Link></li>
@@ -49,6 +50,7 @@ export function SiteFooter() {
               <li><Link className="text-mist hover:text-white" href="/how-we-verify">How we verify</Link></li>
               <li><Link className="text-mist hover:text-white" href="/business">For business</Link></li>
               <li><Link className="text-mist hover:text-white" href="/household-staffing">Household staffing</Link></li>
+              <li><Link className="text-mist hover:text-white" href="/hire-a-housekeeper">Hire a housekeeper</Link></li>
               <li><Link className="text-mist hover:text-white" href="/careers">Careers</Link></li>
               <li><Link className="text-mist hover:text-white" href="/contact">Contact</Link></li>
             </ul>

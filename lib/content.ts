@@ -111,7 +111,7 @@ export const staff = [
   {
     title: "Housekeepers",
     badge: "Placement",
-    summary: "Ongoing upkeep of your home, arranged as a placement.",
+    summary: "Ongoing upkeep of your home, arranged as a placement. Some also cook.",
     image: images.housekeeper,
     alt: "Housekeeper in a navy polo folding ironed shirts on the patio of an Accra home",
   },

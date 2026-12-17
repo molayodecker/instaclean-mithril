@@ -48,7 +48,7 @@ export default function VerifyPage() {
           <ul className="mt-8 grid max-w-3xl gap-4 text-lg text-mist">
             <li>We do not claim a police clearance for every professional, including housekeepers, nannies, caregivers, drivers and cooks.</li>
             <li>Booking cover, where it is offered, is an optional add-on. It is not insurance.</li>
-            <li>Household staffing uses the same checks. We do not promise a replacement if a placement does not work out.</li>
+            <li>Household staffing uses the same checks. If a housekeeper placement does not work out, we replace the helper. That is not a police clearance.</li>
           </ul>
           <Link href="/household-staffing" className="mt-8 inline-block font-semibold underline decoration-yellow decoration-2 underline-offset-4">Household staffing</Link>
         </Container>
