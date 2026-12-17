@@ -150,14 +150,14 @@ export default function HomePage() {
             </h2>
             <div className="md:col-span-5">
               <p className="text-lg leading-relaxed text-muted">
-                Book housekeeper, nanny and caregiver visits when they&apos;re listed. Cooks and drivers are arranged by quote. We don&apos;t promise a police clearance or a replacement.
+                Book housekeeper, nanny and caregiver visits when they&apos;re listed. Cooks and drivers are arranged by quote. We don&apos;t claim a police clearance. If a housekeeper placement does not work out, we replace them.
               </p>
             </div>
           </div>
           <ul className="mt-14 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
             {staff.map((person) => (
               <li key={person.title}>
-                <Link href="/household-staffing" className="group block">
+                <Link href={person.title === "Housekeepers" ? "/hire-a-housekeeper" : "/household-staffing"} className="group block">
                   <div className="overflow-hidden rounded-2xl bg-line">
                     <img
                       src={person.image}

@@ -47,8 +47,8 @@ export default function StaffingPage() {
     <main id="main-content" className="bg-paper text-ink">
       <PageHero title="Household staff for Accra homes" lede="Ask for a housekeeper, nanny, caregiver, cook or driver. No account needed.">
         <div className="flex flex-wrap gap-3">
-          <YellowButton href="#quote">Ask for a placement</YellowButton>
-          <Link href="/how-we-verify" className="inline-flex h-12 items-center rounded-full border border-ink/20 px-7 font-semibold no-underline hover:border-ink">How we verify</Link>
+          <YellowButton href="/hire-a-housekeeper">Hire a housekeeper</YellowButton>
+          <Link href="#quote" className="inline-flex h-12 items-center rounded-full border border-ink/20 px-7 font-semibold no-underline hover:border-ink">Ask for another role</Link>
         </div>
       </PageHero>
       <Container className="pb-12">
