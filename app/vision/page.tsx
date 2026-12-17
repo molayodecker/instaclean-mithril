@@ -48,8 +48,8 @@ const pillars = [
     detail: "Starting with smartphones on clear installment plans, offered with partners, never as a bank or lender.",
     href: "/pay2own",
     cta: "Discover Pay2own",
-    image: "/images/demfi-education.webp",
-    alt: "Service workers taking notes in a financial education session",
+    image: "/images/pay2own-licensed-financing.jpg",
+    alt: "Pay2own poster for licensed phone financing, backed by Boston Premier Microfinance Limited",
   },
 ];
 
@@ -63,7 +63,7 @@ export default function VisionPage() {
         </div>
       </PageHero>
       <Container className="pb-8">
-        <img src="/images/vision-apartment.webp" alt="Property owner checking a tablet while two Instaclean professionals lay out towels and water plants in an Accra apartment" className="aspect-[16/7] w-full rounded-2xl object-cover" />
+        <img src="/images/vision-planning.jpg" alt="A woman in a blue blazer looking up at colorful notes on a glass wall" className="aspect-[16/7] w-full rounded-2xl object-cover object-[center_35%]" />
       </Container>
       <Container className="grid gap-10 py-12 lg:grid-cols-12">
         <h2 className="text-4xl font-bold tracking-tight md:text-6xl lg:col-span-5">A home runs on more than one service</h2>
@@ -94,7 +94,7 @@ export default function VisionPage() {
               const ctaClass = `mt-4 inline-block font-semibold underline decoration-2 underline-offset-4 ${pay ? "text-pay-navy decoration-pay-navy" : "decoration-yellow"}`;
               return (
                 <article key={pillar.title} className={`overflow-hidden rounded-2xl ${pay ? "bg-pay text-pay-navy" : live ? "bg-white" : "bg-paper"}`}>
-                  <img src={pillar.image} alt={pillar.alt} className={`aspect-[16/9] w-full object-cover ${live || pay ? "" : "saturate-50"}`} />
+                  <img src={pillar.image} alt={pillar.alt} className={`w-full ${pay ? "aspect-square object-contain bg-white" : `aspect-[16/9] object-cover ${live ? "" : "saturate-50"}`}`} />
                   <div className="p-6">
                     <p className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${live ? "bg-yellow text-ink" : pay ? "bg-pay-navy text-white" : "bg-line text-muted"}`}>{pillar.badge}</p>
                     {pay ? (

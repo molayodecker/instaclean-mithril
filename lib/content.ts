@@ -8,6 +8,7 @@ export const WHATSAPP_DISPLAY = "+233 24 632 6939";
 export const EMAIL = "info@tryinstaclean.com";
 export const APP_LINK = "https://onelink.to/ew8zar";
 export const MANAGE_LINK = "https://direct.tryinstaclean.com/placements";
+export const QUOTE_LINK = "https://quotify.tryinstaclean.com/scan";
 export const CLEANER_HELP =
   "https://help.tryinstaclean.com/help/category/instacleaners/";
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { QuoteForm } from "@/components/quote-form";
 import { Container, PageHero, YellowButton } from "@/components/ui";
-import { APP_LINK, EMAIL, SUPPORT_DISPLAY, SUPPORT_TEL, WHATSAPP, WHATSAPP_DISPLAY, images } from "@/lib/content";
+import { APP_LINK, EMAIL, QUOTE_LINK, SUPPORT_DISPLAY, SUPPORT_TEL, WHATSAPP, WHATSAPP_DISPLAY } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact Instaclean",
@@ -47,14 +47,21 @@ export default function ContactPage() {
         </div>
       </Container>
       <section id="quote" className="scroll-mt-24 bg-yellow">
-        <Container className="grid items-start gap-10 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="text-4xl font-bold tracking-tight md:text-6xl">Ask for a free quote</h2>
-            <p className="mt-4 text-lg">WhatsApp is automated. Call support if you want to reach a person.</p>
-            <img src={images.kitchen} alt="Instaclean professional cleaning a residential kitchen" className="mt-8 aspect-[4/3] w-full rounded-2xl object-cover" />
-          </div>
-          <div className="lg:col-span-7">
-            <QuoteForm idPrefix="contact" services={quoteServices} submitLabel="Get a free quote" />
+        <Container className="py-12 md:py-16">
+          <a href={QUOTE_LINK} className="block rounded-3xl bg-navy px-6 py-10 text-white no-underline md:px-12 md:py-14">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-yellow">Quotify</p>
+            <h2 className="mt-3 max-w-4xl text-5xl font-bold tracking-tight md:text-7xl">Get a quote yourself</h2>
+            <p className="mt-4 text-xl font-semibold text-white md:text-3xl">quotify.tryinstaclean.com/scan</p>
+            <span className="mt-8 inline-flex h-14 items-center rounded-full bg-yellow px-8 text-lg font-bold text-ink">Get a quote yourself</span>
+          </a>
+          <div className="mt-14 grid items-start gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h3 className="text-3xl font-bold tracking-tight md:text-5xl">Or ask us for a quote</h3>
+              <p className="mt-4 text-lg">WhatsApp is automated. Call support if you want to reach a person.</p>
+            </div>
+            <div className="lg:col-span-7">
+              <QuoteForm idPrefix="contact" services={quoteServices} submitLabel="Get a free quote" />
+            </div>
           </div>
         </Container>
       </section>

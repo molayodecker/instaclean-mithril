@@ -39,7 +39,7 @@ export default function AboutPage() {
           <p className="mt-4 text-lg leading-relaxed text-muted">A good household and a good worker need each other. We want to build for both.</p>
           <p className="mt-4 text-lg leading-relaxed text-muted">So Instaclean is growing from a home services marketplace into technology for the whole relationship: finding help, then <a href={MANAGE_LINK} className="font-semibold underline decoration-yellow decoration-2 underline-offset-4">managing and paying workers</a> with clear records, and through <Link href="/pay2own" className="font-semibold underline decoration-yellow decoration-2 underline-offset-4">Pay2own</Link>, helping workers turn that record into fairer access to smartphones and, over time, other financial opportunities.</p>
         </div>
-        <img src="/images/about-worker-notebook.webp" alt="Housekeeper reading a worn paper notebook on a veranda at the end of her work day" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+        <img src="/images/about-housekeeper-towels.jpg" alt="Housekeeper in a black uniform smiling as she carries a stack of white towels down a hallway" className="aspect-[4/5] w-full rounded-2xl object-cover object-center" />
       </Container>
       <section className="bg-navy text-white">
         <Container className="py-20">
