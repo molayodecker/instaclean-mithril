@@ -123,7 +123,7 @@ export default function HomePage() {
       </section>
 
       <section id="how-it-works" className="scroll-mt-24 bg-paper text-ink" aria-labelledby="how-it-works-heading">
-        <Container className="py-24 md:py-32">
+        <Container className="pt-24 pb-10 md:pt-32 md:pb-12">
           <HowInstacleanWorks />
           <div className="mt-20 rounded-3xl bg-white p-8 md:mt-28 md:p-14">
             <p className="text-lg font-semibold text-muted">Customer support. A person answers.</p>
@@ -149,7 +149,7 @@ export default function HomePage() {
       </section>
 
       <section id="services" className="bg-paper text-ink">
-        <Container className="pt-24 md:pt-32">
+        <Container className="pt-10 md:pt-12">
           <div className="max-w-3xl">
             <h2 className="text-balance text-[2.5rem] font-bold leading-[1.05] tracking-[-0.025em] text-ink md:text-6xl md:leading-none">
               Cleaning for every room you live and work in

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import { headers } from "next/headers";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import "./globals.css";
@@ -31,6 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {bare ? null : <SiteNav />}
         {children}
         {bare ? null : <SiteFooter />}
+        {bare ? null : <ScrollToTop />}
       </body>
     </html>
   );
