@@ -26,7 +26,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const bare = (await headers()).get("x-instaclean-bare") === "1";
 
   return (
-    <html lang="en" className={bare ? figtree.variable : `${figtree.variable} dark`}>
+    <html lang="en" className={bare ? figtree.variable : `${figtree.variable} dark`} suppressHydrationWarning>
       <body>
         {bare ? null : <SiteNav />}
         {children}
