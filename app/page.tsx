@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HowInstacleanWorks } from "@/components/how-instaclean-works";
 import { QuoteForm } from "@/components/quote-form";
 import { RoomShowcase } from "@/components/room-showcase";
 import { Container, YellowButton } from "@/components/ui";
@@ -10,7 +11,6 @@ import {
   faqs,
   images,
   staff,
-  steps,
   SUPPORT_DISPLAY,
   SUPPORT_TEL,
   WHATSAPP,
@@ -30,12 +30,12 @@ export default function HomePage() {
           </p>
           <div className="hero-in mt-9 flex flex-wrap items-center justify-center gap-3 [--hero-at:0.3s]">
             <YellowButton href="/book-a-service">Find Home Help</YellowButton>
-            <a
-              href={MANAGE_LINK}
+            <Link
+              href="/manage"
               className="inline-flex h-12 items-center justify-center rounded-full border border-white/40 px-7 text-base font-semibold text-white no-underline hover:border-white hover:bg-white/10"
             >
               Explore Instaclean Manage
-            </a>
+            </Link>
           </div>
         </Container>
         <div className="relative h-[52vh] min-h-[320px] w-full overflow-hidden md:h-[68vh] md:max-h-[760px]">
@@ -122,8 +122,34 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <section id="how-it-works" className="scroll-mt-24 bg-paper text-ink" aria-labelledby="how-it-works-heading">
+        <Container className="pt-24 pb-10 md:pt-32 md:pb-12">
+          <HowInstacleanWorks />
+          <div className="mt-20 rounded-3xl bg-white p-8 md:mt-28 md:p-14">
+            <p className="text-lg font-semibold text-muted">Customer support. A person answers.</p>
+            <a href={`tel:${SUPPORT_TEL}`} className="mt-3 block w-fit text-[2rem] font-bold leading-none tracking-[-0.03em] whitespace-nowrap text-ink decoration-yellow decoration-4 underline-offset-8 hover:underline sm:text-6xl md:text-8xl">
+              {SUPPORT_DISPLAY}
+            </a>
+            <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-2">
+              <p className="leading-relaxed text-muted">
+                <a href={WHATSAPP} className="font-semibold text-ink underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-ink">
+                  WhatsApp {WHATSAPP_DISPLAY}
+                </a>{" "}
+                is our automated booking assistant, not the support line.
+              </p>
+              <p className="leading-relaxed text-muted">
+                Prefer to book on your phone? Get the Instaclean app on the{" "}
+                <a href={APP_LINK} className="font-semibold text-ink underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-ink">App Store</a>{" "}
+                or{" "}
+                <a href={APP_LINK} className="font-semibold text-ink underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-ink">Google Play</a>.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       <section id="services" className="bg-paper text-ink">
-        <Container className="pt-24 md:pt-32">
+        <Container className="pt-10 md:pt-12">
           <div className="max-w-3xl">
             <h2 className="text-balance text-[2.5rem] font-bold leading-[1.05] tracking-[-0.025em] text-ink md:text-6xl md:leading-none">
               Cleaning for every room you live and work in
@@ -219,44 +245,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="how-it-works" className="bg-paper text-ink">
-        <Container className="py-24 md:py-32">
-          <h2 className="max-w-3xl text-balance text-[2.5rem] font-bold leading-[1.05] tracking-[-0.025em] text-ink md:text-6xl md:leading-none">
-            Ask first, book when you&apos;re ready
-          </h2>
-          <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-            {steps.map((step) => (
-              <li key={step.title} className="border-t-2 border-ink pt-6">
-                <h3 className="text-[1.5625rem] font-bold text-ink md:text-3xl">{step.title}</h3>
-                <p className="mt-3 text-lg leading-relaxed text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-20 rounded-3xl bg-white p-8 md:mt-28 md:p-14">
-            <p className="text-lg font-semibold text-muted">Customer support. A person answers.</p>
-            <a href={`tel:${SUPPORT_TEL}`} className="mt-3 block w-fit text-[2rem] font-bold leading-none tracking-[-0.03em] whitespace-nowrap text-ink decoration-yellow decoration-4 underline-offset-8 hover:underline sm:text-6xl md:text-8xl">
-              {SUPPORT_DISPLAY}
-            </a>
-            <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-2">
-              <p className="leading-relaxed text-muted">
-                <a href={WHATSAPP} className="font-semibold text-ink underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-ink">
-                  WhatsApp {WHATSAPP_DISPLAY}
-                </a>{" "}
-                is our automated booking assistant, not the support line.
-              </p>
-              <p className="leading-relaxed text-muted">
-                Prefer to book on your phone? Get the Instaclean app on the{" "}
-                <a href={APP_LINK} className="font-semibold text-ink underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-ink">App Store</a>{" "}
-                or{" "}
-                <a href={APP_LINK} className="font-semibold text-ink underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-ink">Google Play</a>.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
       <section id="business" className="bg-paper text-ink">
-        <Container className="pb-24 md:pb-32">
+        <Container className="py-24 md:py-32">
           <div className="relative grid lg:grid-cols-12 lg:items-center">
             <div className="overflow-hidden rounded-2xl lg:col-span-8">
               <img src={images.shortlet} alt="Instaclean housekeeper smoothing fresh white bedding in a short-let bedroom" width={1024} height={768} className="aspect-[4/3] w-full object-cover" />
